@@ -1,0 +1,84 @@
+
+<?php
+session_start();
+
+$message = "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+    $username = trim($_POST['username']);
+    $password = trim($_POST['password']);
+
+    if (empty($username) || empty($password)) {
+        $message = "<div style='color:red;'>Username and Password required!</div>";
+    } else {
+
+        if ($username == "admin" && $password == "1234") {
+            $_SESSION['user'] = $username;
+            $message = "<div style='color:green;'>Login Successful!</div>";
+        } else {
+            $message = "<div style='color:red;'>Invalid Username or Password!</div>";
+        }
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Job Recruitment Portal</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fc;
+}
+
+.login-box{
+    width:350px;
+    margin:100px auto;
+    padding:30px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+</style>
+
+</head>
+<body>
+
+<div class="login-box">
+<h2>Job Recruitment Login</h2>
+
+<?php echo $message; ?>
+
+<form method="POST">
+<input type="text" name="username" placeholder="Username">
+<input type="password" name="password" placeholder="Password">
+<button type="submit">Login</button>
+</form>
+
+</div>
+
+</body>
+</html>
